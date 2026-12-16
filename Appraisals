@@ -20,6 +20,18 @@ appraise "ruby_llm-1.14" do
   gem "ruby_llm", "~> 1.14.0"
 end
 
+appraise "ruby_llm-2.0" do
+  gem "ruby_llm", "~> 2.0.0"
+end
+
+appraise "ruby_llm-2.1" do
+  gem "ruby_llm", "~> 2.1.0"
+end
+
+appraise "ruby_llm-2.2" do
+  gem "ruby_llm", "~> 2.2.0"
+end
+
 appraise "ruby_llm-current" do
   gem "ruby_llm"
 end
