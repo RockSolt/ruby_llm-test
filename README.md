@@ -135,6 +135,28 @@ assert_includes request.tool_classes, GreeterTool
 
 Any parameters passed to the Provider's `complete` method are available on the request object. The `tool_classes` method is a helper that returns the classes of any tools included in the request.
 
+### Enabling LLM Calls
+
+By default, LLM calls are disabled in the test environment. You can enable LLM calls temporarily using the following methods:
+
+```ruby
+RubyLLM::Test.with_llm_calls_enabled do
+  # Your code that makes LLM calls here
+end
+```
+
+After the block completes, LLM calls are disabled again, even if an exception is raised.
+
+If you cannot use a block, you can also enable and disable LLM calls manually. In this case, you are responsible for ensuring that LLM calls are disabled after your code runs.
+
+```ruby
+RubyLLM::Test.enable_llm_calls
+# Your code that makes LLM calls here
+RubyLLM::Test.disable_llm_calls
+```
+
+The `reset` method also disables LLM calls, so you can use it to ensure that LLM calls are disabled after your code runs.
+
 ## Development
 
 After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake test` to run the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.

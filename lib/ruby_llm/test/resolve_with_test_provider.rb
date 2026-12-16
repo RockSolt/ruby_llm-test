@@ -11,6 +11,8 @@ module RubyLLM
     # RubyLLM::Models.singleton_class.prepend(RubyLLM::Test::ResolveWithTestProvider)
     module ResolveWithTestProvider
       def resolve(...)
+        return super if RubyLLM::Test.llm_calls_enabled?
+
         model, provider_instance = super
         [ model, Test::TestProvider.new(provider_instance, RubyLLM::Test.send(:harness)) ]
       end

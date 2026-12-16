@@ -20,6 +20,7 @@ module RubyLLM
       # carries over from a previous example.
       def reset
         harness.reset
+        disable_llm_calls
       end
 
       # Queue a single stubbed response.
@@ -110,6 +111,41 @@ module RubyLLM
       # This leaves queued responses unchanged.
       def clear_requests
         harness.clear_requests
+      end
+
+      # Return true if LLM calls are enabled, false otherwise. The default, and standard behavior, is to have LLM
+      # calls disabled in test environments.
+      def llm_calls_enabled?
+        !!@llm_calls_enabled
+      end
+
+      # Run a block with LLM calls enabled.
+      #
+      # This temporarily enables LLM calls for the duration of the block. Calls are disabled again after the block
+      # completes, even if an exception is raised.
+      def with_llm_calls_enabled
+        enable_llm_calls
+        yield
+      ensure
+        disable_llm_calls
+      end
+
+      # Allow calls to LLMs.
+      #
+      # In the case where a test __should__ make a real call to an LLM, this method can be used to enable that
+      # behavior. It is recommended to use `with_llm_calls_enabled` instead, to ensure that the state is restored
+      # after the test. Method `disable_llm_calls` should generally be used with this when the block method cannot
+      # be used.
+      def enable_llm_calls
+        @llm_calls_enabled = true
+      end
+
+      # Disallow calls to LLMs.
+      #
+      # This is the default behavior in test environments. This method can be used in combination with
+      # `enable_llm_calls` to temporarily allow LLM calls in a test, and then restore the default behavior afterward.
+      def disable_llm_calls
+        @llm_calls_enabled = false
       end
 
       private
